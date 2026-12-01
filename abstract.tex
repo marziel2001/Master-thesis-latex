@@ -1,0 +1,27 @@
+\section*{Streszczenie}
+
+Niniejsza praca magisterska jest poświęcona wielokryterialnej analizie i ocenie przydatności współczesnych technologii automatycznego rozpoznawania mowy (\textit{Speech-to-Text}, STT) w kontekście ich integracji z webowymi systemami transkrypcji nagrań audio dla języka polskiego.
+
+Głównym celem pracy było przeprowadzenie kompleksowej ewaluacji jakościowej i wydajnościowej czołowych silników ASR – obejmujących komercyjne usługi chmurowe (OpenAI GPT-4o Transcribe, Google Cloud STT v2, Microsoft Azure Speech Service, Amazon Transcribe) oraz otwarte modele głębokie uruchamiane lokalnie (OpenAI Whisper Large-v3 oraz jego zoptymalizowaną odmianę WhisperX).
+
+W ramach prac inżynieryjnych zaprojektowano i zaimplementowano autorskie stanowisko badawcze w architekturze kliencko-serwerowej (FastAPI + React 19 + TypeScript + Vite), zoptymalizowane pod kątem wsadowego przetwarzania nagrań audio oraz asynchronicznej orkiestracji zapytań API. Ewaluację empiryczną przeprowadzono na zbiorze obejmującym około 300 transkrypcji zrealizowanych przez grupę 10 probantów w zróżnicowanych warunkach akustycznych oraz przy odmiennym stopniu skomplikowania materiału słownego.
+
+Wyniki pomiarów wykazały, że najwyższą dokładnością transkrypcji charakteryzuje się model \textbf{WhisperX} (średni wskaźnik $\text{WER} \approx 11,4\%$ oraz $\text{CER} \approx 4,6\%$), który dzięki integracji z modułem VAD oraz \textit{forced alignment} wyeliminował problem halucynacji występujący w natywnym modelu Whisper. Z kolei pod względem wydajności czasowej zdecydowanymi liderami okazały się komercyjne usługi chmurowe (\textbf{GPT-4o Transcribe} z $\text{RTF} = 0,128$ oraz \textbf{Google STT v2} z $\text{RTF} = 0,211$). Sformułowaną hipotezę badawczą uznano za częściowo potwierdzoną, a uzyskane wnioski posłużyły do opracowania rekomendacji architektonicznych dla deweloperów aplikacji webowych.
+
+\medskip
+\textbf{Słowa kluczowe:} rozpoznawanie mowy, Speech-to-Text, ASR, język polski, OpenAI Whisper, WhisperX, Google Cloud STT, FastAPI, React, WER, CER, RTF.
+
+\vspace{2.5em}
+
+\section*{Abstract}
+
+This master's thesis presents a multi-criteria analysis and evaluation of modern Speech-to-Text (STT) technologies in the context of their integration into web-based audio transcription systems for the Polish language.
+
+The main objective of the study was to conduct a comprehensive accuracy and performance evaluation of leading Automatic Speech Recognition (ASR) engines, including commercial cloud APIs (OpenAI GPT-4o Transcribe, Google Cloud STT v2, Microsoft Azure Speech Service, Amazon Transcribe) and open-source deep learning models deployed locally (OpenAI Whisper Large-v3 and its optimized variant, WhisperX).
+
+As part of the engineering effort, a custom research application was designed and implemented using a client-server architecture (FastAPI + React 19 + TypeScript + Vite), optimized for batch audio processing and asynchronous API orchestration. The empirical evaluation was conducted on a dataset of approximately 300 transcriptions collected from 10 participants across diverse acoustic conditions and varying levels of linguistic complexity.
+
+The measurement results demonstrated that \textbf{WhisperX} achieved the highest transcription accuracy (average $\text{WER} \approx 11.4\%$ and $\text{CER} \approx 4.6\%$), effectively eliminating hallucination issues present in the native Whisper model through Voice Activity Detection (VAD) and phoneme-level forced alignment. In terms of processing speed, commercial cloud services proved to be the undisputed leaders (\textbf{GPT-4o Transcribe} with $\text{RTF} = 0.128$ and \textbf{Google STT v2} with $\text{RTF} = 0.211$). The research hypothesis was partially confirmed, and the empirical findings laid the foundation for practical architectural guidelines for web application developers.
+
+\medskip
+\textbf{Keywords:} Automatic Speech Recognition, Speech-to-Text, ASR, Polish language, OpenAI Whisper, WhisperX, Google Cloud STT, FastAPI, React, WER, CER, RTF.
