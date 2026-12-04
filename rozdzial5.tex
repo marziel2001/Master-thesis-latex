@@ -15,6 +15,27 @@ Struktura rozdziału została zorganizowana w sposób odzwierciedlający kolejne
 \subsection{Założenia funkcjonalne i niefunkcjonalne aplikacji}
 \label{subsec:requirements}
 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{screenshots/aplikacja_wybor_plikow.png}
+    \caption{Główny interfejs użytkownika w widoku akwizycji danych audio i wyboru modeli STT (\textit{MainPage}).}
+    \label{fig:ui_main_page}
+\end{figure}
+
+Główny widok aplikacji badawczej, służący do wczytywania plików audio, wprowadzania tekstu wzorcowego oraz równoległego uruchamiania wybranych silników ASR, przedstawiono na Rysunku~\ref{fig:ui_main_page}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{screenshots/aplikacja_wynik_swiezy.png}
+    \caption{Świeże wyniki transkrypcji oraz metryki jakości i czasu przetwarzania dla modeli Whisper offline i WhisperX.}
+    \label{fig:ui_fresh_results}
+\end{figure}
+
+\medskip
+Przykładowy widok wyników po zakończeniu transkrypcji, obejmujący metryki WER, CER, czas przetwarzania i RTF, przedstawiono na Rysunku~\ref{fig:ui_fresh_results}.
+
+\medskip
 Na podstawie celów badawczych sformułowano zestaw wymagań funkcjonalnych oraz niefunkcjonalnych, determinujących architekturę i wybrane rozwiązania programistyczne.
 
 \subsubsection{Wymagania funkcjonalne}
