@@ -83,6 +83,63 @@ Schematyczny przebieg przepływu danych pomiędzy poszczególnymi komponentami s
     \xrightarrow{\text{POST /api/runs}} \text{Zapis JSON}
 \end{aligned}
 \end{equation}
+Schemat blokowy architektury kliencko-serwerowej oraz przepływu danych w procesie wsadowej transkrypcji i ewaluacji silników STT przedstawiono na Rysunku~\ref{fig:data_flow}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.2cm,
+    auto,
+    box/.style={draw, rectangle, rounded corners=4pt, align=center, font=\small, minimum height=1.0cm, minimum width=5.2cm},
+    fe/.style={box, fill=green!8, draw=green!40!black},
+    be/.style={box, fill=orange!8, draw=orange!40!black},
+    adapter/.style={box, fill=purple!8, draw=purple!40!black},
+    storage/.style={box, fill=gray!12, draw=gray!60!black, font=\small},
+    arrow/.style={-Stealth, thick, color=gray!80!black}
+]
+
+% -----------------------------------------------------------------
+% KOLUMNA PRAWA: Backend FastAPI & Pipeline Przetwarzania
+% -----------------------------------------------------------------
+\node (router) [be] {\textbf{FastAPI REST Router}\\Endpoint \texttt{POST /api/transcribe}};
+
+\node (audio) [be, below=0.8cm of router] {\textbf{Preprocesor Audio}\\Konwersja \texttt{ffmpeg} / WAV / pliki tymczasowe};
+
+\node (dispatch) [be, below=0.8cm of audio] {\textbf{Dispatcher Adapterów}\\Wybór silnika (\texttt{transcription\_service.py})};
+
+\node (adapters) [adapter, below=0.8cm of dispatch] {\textbf{Adaptery STT }\\\textbf{(API Chmurowe \& Lokalne GPU)}\\OpenAI, Google STT v2, Azure,\\ AWS, Whisper, WhisperX};
+
+\node (eval) [be, below=0.8cm of adapters] {\textbf{Postprocessing \& Ewaluacja}\\Normalizacja tekstu + metryki \texttt{jiwer} (WER/CER)};
+
+% -----------------------------------------------------------------
+% KOLUMNA LEWA: Frontend React & Trwałość Danych
+% -----------------------------------------------------------------
+\node (ui) [fe, left=1.4cm of router] {\textbf{Interfejs React 19 (TypeScript)}\\Strony \texttt{MainPage} / \texttt{ComparePage}};
+
+\node (state) [fe, left=1.4cm of dispatch] {\textbf{Zarządzanie Stanem Batcha}\\Hook \texttt{useModelRunStates}};
+
+\node (json) [storage, left=1.4cm of eval] {\textbf{Zapis Wyników w JSON}\\Struktura \texttt{outputs/runs/\{run\_id\}}};
+
+% -----------------------------------------------------------------
+% POŁĄCZENIA I PRZEPŁYW DANYCH (STRZAŁKI)
+% -----------------------------------------------------------------
+% Przepływ wchodzący (Frontend -&gt; Backend)
+\draw [arrow] (ui) -- node[above, font=\tiny] {multipart/form-data} (router);
+\draw [arrow] (router) -- (audio);
+\draw [arrow] (audio) -- (dispatch);
+\draw [arrow] (dispatch) -- node[right, font=\tiny] {asyncio threadpool} (adapters);
+\draw [arrow] (adapters) -- (eval);
+
+% Przepływ wychodzący (Backend -&gt; Wyniki / Frontend)
+\draw [arrow] (eval) -- node[above, font=\tiny] {Zapis JSON} (json);
+\draw [arrow] (eval.west) -- ++(-0.4cm,0) |- node[near start, left, font=\tiny] {Odpowiedź JSON (WER/CER/diff)} (state.east);
+\draw [arrow] (state) -- (ui);
+
+\end{tikzpicture}
+\caption{Architektura kliencko-serwerowa aplikacji badawczej oraz przepływ danych w procesie wsadowej transkrypcji i obliczania metryk jakość-wydajność.}
+\label{fig:data_flow}
+\end{figure}
+
 
 \subsubsection{Warstwa backendowa (FastAPI)}
 \label{subsubsec:backend_layer}
