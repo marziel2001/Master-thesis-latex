@@ -112,7 +112,7 @@ Schemat blokowy architektury kliencko-serwerowej oraz przepływu danych w proces
 \subsubsection{Warstwa backendowa (FastAPI)}
 \label{subsubsec:backend_layer}
 
-Warstwa serwerowa systemu zaimplementowana została we frameworku \textbf{FastAPI} i odpowiada za orkiestrację wywołań interfejsów STT, obsługę plików dźwiękowych, obliczanie metryk jakościowych oraz zarządzanie trwałością sesji pomiarowych. Kod źródłowy backendu zorganizowano w oparciu o podział modułowy na katalogi \texttt{core/}, \texttt{routers/}, \texttt{schemas/} oraz \texttt{services/}, uzupełnione o zewnętrzny moduł adapterów dostawców \texttt{transcribe/}.
+Warstwa serwerowa systemu zaimplementowana została we frameworku \textbf{FastAPI} i odpowiada za orkiestrację wywołań interfejsów STT, obsługę plików dźwiękowych, obliczanie metryk jakościowych oraz zarządzanie trwałością sesji pomiarowych. Kod źródłowy backendu zorganizowano modułowo w katalogach \texttt{core/}, \texttt{routers/}, \texttt{schemas/} i \texttt{services/}. Uzupełnia go zewnętrzny moduł adapterów dostawców \texttt{transcribe/}.
 
 Główna architektura i kluczowe mechanizmy warstwy backendowej obejmują:
 
@@ -161,6 +161,25 @@ Struktura oraz kluczowe rozwiązania architektoniczne warstwy frontendu obejmuj�
 
     \item \textbf{Zapis sesji i integracja z czytnikiem wyników (\texttt{ComparePage}):}
     Proces trwałego zapisu sesji realizowany jest dwuetapowo: najpierw przesyłany jest zbiorczy rekord na endpoint \texttt{/api/runs}, a następnie w przypadku zmienionych metryk wywoływana jest aktualizacja plików wyjściowych (\texttt{/api/output/update}). Czytnik wyników (\texttt{ComparePage}) umożliwia odczyt i walidację ustrukturyzowanych plików JSON bezpośrednio po stronie przeglądarki z użyciem natywnego API \texttt{File.text()}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{screenshots/aplikacja_results_reader.png}
+    \caption{Widok modułu \textit{ComparePage} z wczytaną sesją badawczą, tekstem referencyjnym oraz zestawieniem metryk.}
+    \label{fig:ui_compare_reader}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{screenshots/aplikacja_results_reader_2.png}
+    \caption{Karta wyniku modelu w module \textit{ComparePage} z metrykami oraz wizualnym wyrównaniem tekstu referencyjnego i hipotezy.}
+    \label{fig:ui_compare_reader_details}
+\end{figure}
+
+Odczyt historycznej sesji badawczej oraz prezentację metryk i wizualnego wyrównania tekstu referencyjnego z rozpoznaną hipotezą (\textit{diff-HTML}) przedstawiono na Rysunkach~\ref{fig:ui_compare_reader} i~\ref{fig:ui_compare_reader_details}.
+
+
 \end{itemize}
 \subsection{Implementacja akwizycji danych i przygotowania tekstu}
 \label{subsec:audio_text_acquisition}
@@ -188,7 +207,7 @@ Wybrany obiekt typu \texttt{File} przekazywany jest do rodzica za pośrednictwem
 Tekst referencyjny stanowi wzorzec bezwzględny, naprzeciw którego oceniana jest poprawność transkrypcji generowanych przez silniki ASR. W systemie zaimplementowano elastyczny mechanizm jego wprowadzania:
 \begin{enumerate}
     \item \textbf{Edycja bezpośrednia oraz odczyt z pliku:} Użytkownik może wkleić tekst ręcznie w polu edycyjnym lub wczytać go bezpośrednio z pliku tekstowego z wykorzystaniem metody \texttt{File.text()}.
-    \item \textbf{Monotoniczne wersjonowanie tekstu (\texttt{useReferenceText}):} Aby uniknąć kosztownego i niezamierzonego ponawiania transkrypcji po drobnej zmianie tekstu referencyjnego, w aplikacji klienckiej wdrożono autorski hook \texttt{useReferenceText}. Każda edycja ciągu znaków inkrementuje wewnętrzny licznik wersji (\texttt{versionRef.current} \texttt{+= 1}). Wynik wyliczonych metryk pamięta numer wersji referencji, dla której został wyznaczony. Jeżeli wersje się różnią, interfejs oznacza metryki jako nieaktualne, umożliwiając ich wywołanie na żądanie.
+    \item \textbf{Monotoniczne wersjonowanie tekstu (\texttt{useReferenceText}):} Aby uniknąć kosztownego i niezamierzonego ponawiania transkrypcji po drobnej zmianie tekstu referencyjnego, w aplikacji klienckiej wdrożono autorski hook \texttt{useReferenceText}. Każda edycja ciągu znaków inkrementuje wewnętrzny licznik wersji. Jego aktualną wartość przechowuje \texttt{versionRef.current}; przy zmianie tekstu licznik zwiększany jest o jeden. Wynik wyliczonych metryk pamięta numer wersji referencji, dla której został wyznaczony. Jeżeli wersje się różnią, interfejs oznacza metryki jako nieaktualne i umożliwia ich ponowne przeliczenie na żądanie.
 \end{enumerate}
 
 \subsubsection{Normalizacja tekstu i tokenizacja na potrzeby wyliczania WER/CER}

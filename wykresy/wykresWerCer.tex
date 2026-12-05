@@ -5,7 +5,7 @@
     ybar=4pt,
     symbolic x coords={WhisperX, GPT-4o, Google, Azure, Amazon, Whisper Off.},
     xtick=data,
-    nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=1,dec sep={,}]{\pgfplotspointmeta}},
     nodes near coords align={vertical},
     ylabel={Wskaźnik błędu (\%)},
     ymin=0, ymax=35,

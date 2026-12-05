@@ -1,6 +1,8 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
+    scale=0.95,
+    transform shape,
     node distance=1.1cm and 1.2cm,
     auto,
     box/.style={draw, rectangle, rounded corners=4pt, align=center, font=\small, minimum height=1.0cm, minimum width=5.2cm},
@@ -49,6 +51,6 @@
 \draw [arrow] (state) -- (ui);
 
 \end{tikzpicture}
-\caption{Architektura kliencko-serwerowa aplikacji badawczej oraz przepływ danych w procesie wsadowej transkrypcji i obliczania metryk jakość-wydajność.}
+\caption{Architektura aplikacji badawczej oraz przepływ danych podczas wsadowej transkrypcji i ewaluacji STT.}
 \label{fig:data_flow}
 \end{figure}

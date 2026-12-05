@@ -97,6 +97,9 @@ Analiza zagregowanych wskaźników błędu na poziomie słów (\textbf{WER}) ora
     \item \textbf{Współczynnik CER:} Najniższą wartość błędu na poziomie znaków zarejestrowano również dla modelu \textbf{WhisperX}. Najwyższym średnim wskaźnikiem CER odznaczał się natywny model \textbf{Whisper Offline} (large-v3) – jego błąd znakowy był o około $120\%$ wyższy względem WhisperX. Główną przyczyną tak wysokiego odchylenia była tendencja bezstanowej implementacji Whisper Offline do generowania halucynacji oraz powielania akapitów przy braku ograniczeń długości nagrania.
 \end{itemize}
 
+\input{wykresy/tabelaZbiorczeWyniki.tex}
+\FloatBarrier
+
 Wykres~\ref{fig:wer_cer_comparison} przedstawia zbiorcze zestawienie relatywnych wyników dokładnościowych testowanych silników ASR.
 
 \input{wykresy/wykresWerCer.tex}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Zbiorcze zestawienie średnich wyników dokładności (WER, CER) oraz wydajności czasowej (RTF) dla badanych silników STT.}
+\label{tab:zbiorcze_wyniki}
+\small
+\begin{tabular}{|P{3cm}|>{\centering\arraybackslash}p{2.55cm}|>{\centering\arraybackslash}p{2.55cm}|>{\centering\arraybackslash}p{2cm}|>{\centering\arraybackslash}p{3cm}|}
+\hline
+\textbf{Silnik ASR} & \textbf{Średni WER (\%)} & \textbf{Średni CER (\%)} & \textbf{Średni RTF} & \textbf{WER w hałasie (\%)} \\ \hline
+WhisperX & \textbf{11,4} & \textbf{4,6} & 1,622 & \textbf{17,0} \\ \hline
+OpenAI GPT-4o Transcribe & 12,2 & 4,7 & \textbf{0,128} & 16,0 \\ \hline
+Google Cloud STT v2 & 13,3 & 8,8 & 0,211 & 21,0 \\ \hline
+Microsoft Azure Speech & 18,0 & 7,6 & 0,477 & 25,0 \\ \hline
+Amazon Transcribe & 19,9 & 7,7 & 0,297 & 19,0 \\ \hline
+Whisper Offline (large-v3) & 16,9 & 10,1 & 1,633 & 20,0 \\ \hline
+\end{tabular}
+\end{table}
+
+Zbiorcze zestawienie średnich wartości liczbowych uzyskanych we wszystkich scenariuszach pomiarowych przedstawiono w Tabeli~\ref{tab:zbiorcze_wyniki}.
