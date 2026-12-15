@@ -61,6 +61,8 @@ Aplikacja kliencka realizuje proces badawczy w ramach dwóch głównych widoków
 \subsection{Projekt architektury systemu i przepływu danych}
 \label{subsec:architecture_design}
 
+Pełny kod źródłowy opracowanego środowiska badawczego – obejmujący zarówno REST API warstwy serwerowej z zaimplementowanymi adapterami STT, jak i interfejs użytkownika wbudowany w aplikację kliencką – został opublikowany na zasadach otwartego dostępu w serwisie GitHub~\cite{zielinski2026backend, zielinski2026frontend}. Repozytoria zawierają szczegółową dokumentację techniczną, instrukcję konfiguracji środowiska uruchomieniowego (w tym wymagane zależności Python/Node.js oraz narzędzie \texttt{ffmpeg}) oraz opis zmiennych środowiskowych niezbędnych do autoryzacji zewnętrznych usług API.
+
 \subsubsection{Ogólny schemat przepływu danych (Data Flow)}
 % Opis przepływu: React (FormData) -> FastAPI -> Adaptery STT -> Zbiorczy JSON (surowy tekst, timery) -> React (wyliczenie WER/CER, diff HTML) -> Zapis do outputs/runs/.
 

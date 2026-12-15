@@ -17,6 +17,7 @@
 
 
 \usepackage[utf8]{inputenc}
+\usepackage{url}
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{tikz}
@@ -37,16 +38,57 @@
 \renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
 \makeatother
 
-\title{Praca magisterska - Porównanie i analiza modeli Speech To Text 07.11.26}
-\author{Marcel Zieliński}
-\date{}
-
 \begin{document}
 % article daje 1.2, wiec 1.2x1.25 to ok 1.5
 \linespread{1.25}\selectfont
 
-\maketitle
-\break
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  \vspace*{1.2cm}
+
+  {\fontsize{16}{17}\selectfont
+   \MakeUppercase{\bfseries Uniwersytet WSB Merito w Gdańsku}\par}
+  \vspace{0.15cm}
+  {\fontsize{16}{17}\selectfont
+   \MakeUppercase{\bfseries Wydział Informatyki i Nowych Technologii}\par}
+
+  \vfill
+
+  {\fontsize{14}{15}\selectfont Marcel Zieliński\par}
+  {\fontsize{12}{15}\selectfont nr albumu 89680\par}
+
+  \vfill
+
+  {\fontsize{20}{20}\selectfont
+   \bfseries
+   PORÓWNANIE I ANALIZA MODELI SPEECH-TO-TEXT\\[0.2cm]
+   DLA JĘZYKA POLSKIEGO\par}
+
+  \vspace{0.6cm}
+
+  {\fontsize{14}{15}\selectfont
+   Praca magisterska\par}
+  {\fontsize{14}{15}\selectfont
+   na kierunku Informatyka\par}
+
+  \vfill
+
+  \begin{flushright}
+    \begin{minipage}{0.43\textwidth}
+      {\fontsize{12}{12}\selectfont
+       Praca napisana pod kierunkiem\\
+       dr inż. Elżbiety Zamiar}
+    \end{minipage}
+  \end{flushright}
+
+  \vfill
+
+  Gdańsk 2027
+\end{titlepage}
+
+\newpage
 
 \input{abstract.tex}
 
